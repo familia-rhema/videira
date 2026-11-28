@@ -1,5 +1,5 @@
 import * as Badge from '@/components/ui/badge';
-import { MARCOS } from '@/lib/marcos';
+import { listActiveMarcos } from '@/lib/marcos';
 import type { Seed } from '@/lib/types/seed';
 import { cn } from '@/utils/cn';
 
@@ -14,7 +14,7 @@ type SeedMarcoBadgesProps = {
 export function SeedMarcoBadges({ seed, className }: SeedMarcoBadgesProps) {
   return (
     <div className={cn('flex flex-wrap items-center gap-1.5', className)}>
-      {MARCOS.map(({ field, label, icon: Icon, badgeColor }) => {
+      {listActiveMarcos().map(({ field, label, icon: Icon, badgeColor }) => {
         const done = Boolean(seed[field]);
 
         return (

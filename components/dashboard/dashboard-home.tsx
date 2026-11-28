@@ -86,15 +86,14 @@ export function DashboardHome({ metrics }: DashboardHomeProps) {
         </Suspense>
       </div>
 
-      <div className='grid gap-4 lg:grid-cols-3'>
+      <div className='grid gap-4 lg:grid-cols-2'>
         <DashboardMetricCard
           label='Avanços no período'
           metric={metrics.advances}
         />
-        <DashboardMetricCard label='Batismos' metric={metrics.baptisms} />
         <DashboardMetricCard
-          label='Formados no Visão Rhema'
-          metric={metrics.rhemaGraduates}
+          label='Confissões de fé'
+          metric={metrics.overview.marcoTotals.confissao}
         />
       </div>
 

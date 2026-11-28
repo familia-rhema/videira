@@ -12,7 +12,7 @@ type SeedsFiltersViewProps = {
   users: User[];
 };
 
-// Colunas de passos não concluídos — a mesma semente pode aparecer em várias.
+// Colunas de passos não concluídos — foco em consolidação.
 const FILTER_COLUMNS: Array<{
   key: string;
   label: string;
@@ -23,31 +23,15 @@ const FILTER_COLUMNS: Array<{
     label: 'Não confessou ainda',
     matches: (seed) => !seed.confissaoFeEm,
   },
-  {
-    key: 'sem-rhema',
-    label: 'Sem Visão Rhema',
-    matches: (seed) => !seed.rhemaConcluidoEm,
-  },
-  {
-    key: 'sem-batismo',
-    label: 'Sem batismo',
-    matches: (seed) => !seed.batizadoEm && !seed.jaBatizadoExterno,
-  },
-  {
-    key: 'sem-celula',
-    label: 'Sem célula',
-    matches: (seed) => !seed.entrouCelulaEm,
-  },
 ];
 
 export function SeedsFiltersView({ seeds, users }: SeedsFiltersViewProps) {
   return (
     <div className='space-y-4'>
       <div>
-        <h1 className='text-title-h5 text-text-strong-950'>Passos não concluídos</h1>
+        <h1 className='text-title-h5 text-text-strong-950'>Pendências de consolidação</h1>
         <p className='mt-1 text-paragraph-sm text-text-sub-600'>
-          Cada coluna é um filtro — a mesma semente pode aparecer em mais de
-          uma.
+          Sementes que ainda não registraram confissão de fé.
         </p>
       </div>
 

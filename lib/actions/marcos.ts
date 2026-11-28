@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { registerMarco } from '@/lib/store/seeds';
 import type { MarcoType } from '@/lib/marcos';
 import { getSessionUser } from '@/lib/auth/session';
+import { isMarcoActive } from '@/lib/product-scope';
 
 export type RegisterMarcoState = {
   error?: string;
@@ -25,6 +26,10 @@ export async function registerMarcoAction(
 
   if (!['confissao', 'rhema', 'batismo', 'celula'].includes(marco)) {
     return { error: 'Marco inválido.' };
+  }
+
+  if (!isMarcoActive(marco)) {
+    return { error: 'Este marco não está disponível nesta versão.' };
   }
 
   try {

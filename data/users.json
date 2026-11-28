@@ -5,14 +5,14 @@
       "name": "Rafael Ramos",
       "email": "rafa@rhema.org.br",
       "role": "admin",
-      "passwordHash": "0771e9fb09e6877ca3b46dd60100d5dc:02063cd948c33de889adb891334dcdac30f6356c4857acc18e9249d04cdaead3dbe0e12e115fae03b52f4e833d9de9170b15460a1b688d7c9929793a0425505a"
+      "passwordHash": "15789ce65716966f07f42b76474eee9a:666a6cf4e6537dab250d60a2338370f6331af45bf2c3df20881f4cf95e21876c180ddc465472f5167847e43bda016d156a1c24a517d03092b026e83bd71211fe"
     },
     {
       "id": "user-matheus",
       "name": "Matheus Ramos",
       "email": "matheus@rhema.org.br",
       "role": "lider",
-      "passwordHash": "73b66256d6776764054c2fe52081b83d:b0f3c9dc023409d9568a2caa42ab20deee992e4c232ad737aa0f34d6f9ae3184eb5db9192923983db1ac52816c5514ad10927dd411b1495fc186a4aa58859c07"
+      "passwordHash": "d4ec53d7460f84bfc5bc1f017c46ae96:adbea87a0adfc1ef2be02b11e51166333a21da4966fb5ded4ce90f4b4d29bf4305a0920614f0a9e58d00f16627d5d1a7c29d64d6c4e8ce621bd858432b8725ab"
     },
     {
       "id": "user-marcus",
@@ -26,7 +26,8 @@
       "id": "user-ana",
       "name": "Ana Silva",
       "email": "ana@rhema.org.br",
-      "role": "lider"
+      "role": "lider",
+      "passwordHash": "42434587dbcb2b3b5ac895ef3a97f87b:89d2ba8eb8d2935a37c9ec6f4e5fa3e2d3ef7476a8f0f05fa78d19e9154dd8de622f345ced7817bc99170dd3a35da590915ec7fe7f606e123b50cbd49bf3c799"
     },
     {
       "id": "user-pedro",
