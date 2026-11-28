@@ -15,7 +15,7 @@ import {
   registerMarcoAction,
   type RegisterMarcoState,
 } from '@/lib/actions/marcos';
-import { MARCOS, todayIsoDate } from '@/lib/marcos';
+import { listActiveMarcos, todayIsoDate } from '@/lib/marcos';
 import type { SeedWithHealth } from '@/lib/types/seed';
 
 type SeedMarcosPanelProps = {
@@ -89,7 +89,7 @@ export function SeedMarcosPanel({ seed }: SeedMarcosPanelProps) {
       ) : null}
 
       <div className='space-y-3'>
-        {MARCOS.map((marco) => {
+        {listActiveMarcos().map((marco) => {
           const registeredDate = seed[marco.field];
           const isOpen = activeMarco === marco.type;
 

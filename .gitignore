@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# next.js
+.next/
+out/
+build/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# vercel
+.vercel
+
+# claude / agents local
+.claude/settings.local.json
+
+# typescript
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# misc
+.DS_Store
+*.log
+*.node

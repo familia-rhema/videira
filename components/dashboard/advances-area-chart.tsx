@@ -13,9 +13,9 @@ import {
 import type { AdvancesChart } from '@/lib/dashboard';
 import {
   getMarcoConfig,
+  listActiveMarcoLegendOrder,
+  listActiveMarcoStackOrder,
   MARCO_CHART_COLOR,
-  MARCO_LEGEND_ORDER,
-  MARCO_STACK_ORDER,
   type MarcoType,
 } from '@/lib/marcos';
 import { cn } from '@/utils/cn';
@@ -26,8 +26,11 @@ type AdvancesAreaChartProps = {
   className?: string;
 };
 
+const ACTIVE_LEGEND = listActiveMarcoLegendOrder();
+const ACTIVE_STACK = listActiveMarcoStackOrder();
+
 const chartConfig = Object.fromEntries(
-  MARCO_STACK_ORDER.map((type) => [
+  ACTIVE_STACK.map((type) => [
     type,
     {
       label: getMarcoConfig(type).label,
@@ -85,7 +88,7 @@ export function AdvancesAreaChart({
             minTickGap={16}
           />
           <ChartTooltipLine valueFormatter={formatMarcoValue} />
-          {MARCO_STACK_ORDER.map((marcoType: MarcoType) => (
+          {ACTIVE_STACK.map((marcoType: MarcoType) => (
             <Area
               key={marcoType}
               dataKey={marcoType}
@@ -122,7 +125,7 @@ export function AdvancesAreaChart({
           )}
         </div>
         <div className='flex flex-wrap items-center gap-3'>
-          {MARCO_LEGEND_ORDER.map((marcoType) => (
+          {ACTIVE_LEGEND.map((marcoType) => (
             <div key={marcoType} className='flex items-center gap-1'>
               <span
                 className='size-2.5 rounded-full'

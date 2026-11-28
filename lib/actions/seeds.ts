@@ -10,6 +10,7 @@ import {
 import { isValidPhone, normalizePhone } from '@/lib/phone';
 import { getSessionUser } from '@/lib/auth/session';
 import { isValidCelulaValue } from '@/lib/celulas';
+import { isAcaoActive, isFeatureEnabled } from '@/lib/product-scope';
 import type {
   AbordagemTipo,
   AceitouJesus,
@@ -115,17 +116,19 @@ export async function createSeedAction(
       'Informe se a pessoa aceitou Jesus ou se reconciliou.';
   }
 
-  if (direcionadoCelula === undefined) {
-    fieldErrors.direcionadoCelula =
-      'Informe se a pessoa foi encaminhada para uma célula.';
-  } else if (direcionadoCelula && !celulaEncaminhada) {
-    fieldErrors.celulaEncaminhada = 'Selecione a célula de encaminhamento.';
-  } else if (
-    direcionadoCelula &&
-    celulaEncaminhada &&
-    !isValidCelulaValue(celulaEncaminhada)
-  ) {
-    fieldErrors.celulaEncaminhada = 'Selecione uma célula válida.';
+  if (isFeatureEnabled('celulas')) {
+    if (direcionadoCelula === undefined) {
+      fieldErrors.direcionadoCelula =
+        'Informe se a pessoa foi encaminhada para uma célula.';
+    } else if (direcionadoCelula && !celulaEncaminhada) {
+      fieldErrors.celulaEncaminhada = 'Selecione a célula de encaminhamento.';
+    } else if (
+      direcionadoCelula &&
+      celulaEncaminhada &&
+      !isValidCelulaValue(celulaEncaminhada)
+    ) {
+      fieldErrors.celulaEncaminhada = 'Selecione uma célula válida.';
+    }
   }
 
   if (Object.keys(fieldErrors).length > 0) {
@@ -143,8 +146,13 @@ export async function createSeedAction(
       abordagemLocal,
       abordagemTipo,
       aceitouJesus,
-      direcionadoCelula,
-      celulaEncaminhada: direcionadoCelula ? celulaEncaminhada : undefined,
+      direcionadoCelula: isFeatureEnabled('celulas')
+        ? direcionadoCelula
+        : undefined,
+      celulaEncaminhada:
+        isFeatureEnabled('celulas') && direcionadoCelula
+          ? celulaEncaminhada
+          : undefined,
     });
 
     revalidatePath('/sementes');
@@ -178,6 +186,10 @@ export async function registerAcaoAction(
 
   if (!seedId || !date || !ACAO_KINDS.includes(kind)) {
     return { error: 'Preencha o tipo e a data da ação.' };
+  }
+
+  if (!isAcaoActive(kind)) {
+    return { error: 'Esta ação não está disponível nesta versão.' };
   }
 
   try {

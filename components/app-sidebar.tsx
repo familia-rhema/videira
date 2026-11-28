@@ -4,9 +4,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   RiAddLine,
-  RiBookOpenLine,
-  RiCollageLine,
-  RiDropLine,
   RiFlashlightLine,
   RiGroupLine,
   RiHome2Line,
@@ -17,7 +14,8 @@ import {
 import * as CompactButton from '@/components/ui/compact-button';
 import * as Divider from '@/components/ui/divider';
 import { SporosLogo } from '@/components/sporos-logo';
-import { UserSwitcher } from '@/components/user-switcher';
+import { UserMenu } from '@/components/user-menu';
+import { isFeatureEnabled } from '@/lib/product-scope';
 import { isAdminOrLider } from '@/lib/roles';
 import type { User } from '@/lib/types/seed';
 import { cn } from '@/utils/cn';
@@ -26,16 +24,14 @@ type NavItem = {
   href: string;
   label: string;
   icon: typeof RiHome2Line;
+  feature?: 'automacoes' | 'equipe';
 };
 
 const ADMIN_LIDER_NAV_ITEMS: NavItem[] = [
   { href: '/', label: 'Home', icon: RiHome2Line },
   { href: '/sementes', label: 'Sementes', icon: RiSeedlingLine },
-  { href: '/celulas', label: 'Células', icon: RiCollageLine },
-  { href: '/visao-rhema', label: 'Visão Rhema', icon: RiBookOpenLine },
-  { href: '/batismo', label: 'Batismo', icon: RiDropLine },
-  { href: '/automacoes', label: 'Automações', icon: RiFlashlightLine },
-  { href: '/equipe', label: 'Equipe', icon: RiGroupLine },
+  { href: '/automacoes', label: 'Automações', icon: RiFlashlightLine, feature: 'automacoes' },
+  { href: '/equipe', label: 'Equipe', icon: RiGroupLine, feature: 'equipe' },
 ];
 
 const VOLUNTARIO_NAV_ITEMS: NavItem[] = [
@@ -45,14 +41,14 @@ const VOLUNTARIO_NAV_ITEMS: NavItem[] = [
 
 type AppSidebarProps = {
   currentUser: User;
-  users: User[];
 };
 
-export function AppSidebar({ currentUser, users }: AppSidebarProps) {
+export function AppSidebar({ currentUser }: AppSidebarProps) {
   const pathname = usePathname();
-  const navItems = isAdminOrLider(currentUser)
+  const navItems = (isAdminOrLider(currentUser)
     ? ADMIN_LIDER_NAV_ITEMS
-    : VOLUNTARIO_NAV_ITEMS;
+    : VOLUNTARIO_NAV_ITEMS
+  ).filter((item) => !item.feature || isFeatureEnabled(item.feature));
 
   return (
     <aside className='flex h-full w-[272px] shrink-0 flex-col gap-4 bg-bg-weak-50 px-3.5 pb-3.5 pt-5'>
@@ -110,7 +106,7 @@ export function AppSidebar({ currentUser, users }: AppSidebarProps) {
 
       <div className='flex flex-col gap-3'>
         <Divider.Root variant='line-spacing' />
-        <UserSwitcher currentUser={currentUser} users={users} />
+        <UserMenu currentUser={currentUser} />
       </div>
     </aside>
   );

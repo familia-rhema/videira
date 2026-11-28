@@ -1,4 +1,5 @@
 import type { Seed, SeedEventType } from '@/lib/types/seed';
+import { isMarcoActive } from '@/lib/product-scope';
 import {
   RiBookOpenFill,
   RiCrossFill,
@@ -67,6 +68,23 @@ export const MARCOS: MarcoConfig[] = [
 
 export function getMarcoConfig(type: MarcoType) {
   return MARCOS.find((marco) => marco.type === type)!;
+}
+
+/** Marcos ativos no escopo atual do produto (UI / registro). */
+export function listActiveMarcos() {
+  return MARCOS.filter((marco) => isMarcoActive(marco.type));
+}
+
+export function listActiveMarcoTypes(): MarcoType[] {
+  return listActiveMarcos().map((marco) => marco.type);
+}
+
+export function listActiveMarcoLegendOrder(): MarcoType[] {
+  return MARCO_LEGEND_ORDER.filter((type) => isMarcoActive(type));
+}
+
+export function listActiveMarcoStackOrder(): MarcoType[] {
+  return MARCO_STACK_ORDER.filter((type) => isMarcoActive(type));
 }
 
 /** Tokens AlignUI para gráfico e legenda (Figma Visão Geral) */
