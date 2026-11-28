@@ -79,6 +79,14 @@ export function listActiveMarcoTypes(): MarcoType[] {
   return listActiveMarcos().map((marco) => marco.type);
 }
 
+export function listActiveMarcoLegendOrder(): MarcoType[] {
+  return MARCO_LEGEND_ORDER.filter((type) => isMarcoActive(type));
+}
+
+export function listActiveMarcoStackOrder(): MarcoType[] {
+  return MARCO_STACK_ORDER.filter((type) => isMarcoActive(type));
+}
+
 /** Tokens AlignUI para gráfico e legenda (Figma Visão Geral) */
 export const MARCO_CHART_CLASS: Record<MarcoType, string> = {
   confissao: 'bg-away-base',

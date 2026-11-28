@@ -19,6 +19,7 @@ import {
   CELULAS_PADRAO,
 } from '@/lib/celulas';
 import { todayIsoDate } from '@/lib/marcos';
+import { isFeatureEnabled } from '@/lib/product-scope';
 import {
   ABORDAGEM_TIPO_LABELS,
   ACEITOU_JESUS_LABELS,
@@ -31,6 +32,8 @@ import {
 } from '@/lib/types/seed';
 import { NeighborhoodCombobox } from '@/components/seeds/neighborhood-combobox';
 import { cn } from '@/utils/cn';
+
+const CELULAS_ENABLED = isFeatureEnabled('celulas');
 
 type SeedFormProps = {
   users: User[];
@@ -51,7 +54,9 @@ const STEPS = [
   {
     id: 3,
     title: 'Dados sensíveis',
-    description: 'Decisões espirituais e encaminhamento para célula.',
+    description: CELULAS_ENABLED
+      ? 'Decisões espirituais e encaminhamento para célula.'
+      : 'Decisões espirituais da abordagem.',
   },
 ] as const;
 
@@ -183,11 +188,13 @@ export function SeedForm({ users, currentUser }: SeedFormProps) {
           'Informe se a pessoa aceitou Jesus ou se reconciliou.';
       }
 
-      if (!direcionadoCelula) {
-        errors.direcionadoCelula =
-          'Informe se a pessoa foi encaminhada para uma célula.';
-      } else if (direcionadoCelula === 'sim' && !celulaEncaminhada) {
-        errors.celulaEncaminhada = 'Selecione a célula de encaminhamento.';
+      if (CELULAS_ENABLED) {
+        if (!direcionadoCelula) {
+          errors.direcionadoCelula =
+            'Informe se a pessoa foi encaminhada para uma célula.';
+        } else if (direcionadoCelula === 'sim' && !celulaEncaminhada) {
+          errors.celulaEncaminhada = 'Selecione a célula de encaminhamento.';
+        }
       }
     }
 
@@ -462,74 +469,78 @@ export function SeedForm({ users, currentUser }: SeedFormProps) {
               ) : null}
             </div>
 
-            <div className='space-y-2'>
-              <Label.Root>
-                Encaminhado pra uma célula? <Label.Asterisk />
-              </Label.Root>
-              <Radio.Group
-                value={direcionadoCelula}
-                onValueChange={(value) => {
-                  setDirecionadoCelula(value as 'sim' | 'nao');
-                  if (value !== 'sim') {
-                    setCelulaEncaminhada('');
-                  }
-                }}
-                className='flex flex-col gap-2'
-              >
-                <label className='flex items-center gap-2.5 text-paragraph-sm text-text-strong-950'>
-                  <Radio.Item value='nao' />
-                  Não
-                </label>
-                <label className='flex items-center gap-2.5 text-paragraph-sm text-text-strong-950'>
-                  <Radio.Item value='sim' />
-                  Sim
-                </label>
-              </Radio.Group>
-              {fieldErrors.direcionadoCelula ? (
-                <Hint.Root hasError>{fieldErrors.direcionadoCelula}</Hint.Root>
-              ) : null}
-            </div>
+            {CELULAS_ENABLED ? (
+              <>
+                <div className='space-y-2'>
+                  <Label.Root>
+                    Encaminhado pra uma célula? <Label.Asterisk />
+                  </Label.Root>
+                  <Radio.Group
+                    value={direcionadoCelula}
+                    onValueChange={(value) => {
+                      setDirecionadoCelula(value as 'sim' | 'nao');
+                      if (value !== 'sim') {
+                        setCelulaEncaminhada('');
+                      }
+                    }}
+                    className='flex flex-col gap-2'
+                  >
+                    <label className='flex items-center gap-2.5 text-paragraph-sm text-text-strong-950'>
+                      <Radio.Item value='nao' />
+                      Não
+                    </label>
+                    <label className='flex items-center gap-2.5 text-paragraph-sm text-text-strong-950'>
+                      <Radio.Item value='sim' />
+                      Sim
+                    </label>
+                  </Radio.Group>
+                  {fieldErrors.direcionadoCelula ? (
+                    <Hint.Root hasError>{fieldErrors.direcionadoCelula}</Hint.Root>
+                  ) : null}
+                </div>
 
-            {showCelulaFields ? (
-              <div className='space-y-1'>
-                <Label.Root htmlFor='celulaEncaminhada'>
-                  Célula de encaminhamento <Label.Asterisk />
-                </Label.Root>
-                <Select.Root
-                  value={celulaEncaminhada}
-                  onValueChange={setCelulaEncaminhada}
-                  hasError={Boolean(fieldErrors.celulaEncaminhada)}
-                >
-                  <Select.Trigger id='celulaEncaminhada'>
-                    <Select.Value placeholder='Selecione a célula' />
-                  </Select.Trigger>
-                  <Select.Content>
-                    <Select.Group>
-                      <Select.GroupLabel>
-                        {CELULA_GROUP_LABELS.dk}
-                      </Select.GroupLabel>
-                      {CELULAS_DK.map((celula) => (
-                        <Select.Item key={celula.value} value={celula.value}>
-                          {celula.label}
-                        </Select.Item>
-                      ))}
-                    </Select.Group>
-                    <Select.Group>
-                      <Select.GroupLabel>
-                        {CELULA_GROUP_LABELS.padrao}
-                      </Select.GroupLabel>
-                      {CELULAS_PADRAO.map((celula) => (
-                        <Select.Item key={celula.value} value={celula.value}>
-                          {celula.label}
-                        </Select.Item>
-                      ))}
-                    </Select.Group>
-                  </Select.Content>
-                </Select.Root>
-                {fieldErrors.celulaEncaminhada ? (
-                  <Hint.Root hasError>{fieldErrors.celulaEncaminhada}</Hint.Root>
+                {showCelulaFields ? (
+                  <div className='space-y-1'>
+                    <Label.Root htmlFor='celulaEncaminhada'>
+                      Célula de encaminhamento <Label.Asterisk />
+                    </Label.Root>
+                    <Select.Root
+                      value={celulaEncaminhada}
+                      onValueChange={setCelulaEncaminhada}
+                      hasError={Boolean(fieldErrors.celulaEncaminhada)}
+                    >
+                      <Select.Trigger id='celulaEncaminhada'>
+                        <Select.Value placeholder='Selecione a célula' />
+                      </Select.Trigger>
+                      <Select.Content>
+                        <Select.Group>
+                          <Select.GroupLabel>
+                            {CELULA_GROUP_LABELS.dk}
+                          </Select.GroupLabel>
+                          {CELULAS_DK.map((celula) => (
+                            <Select.Item key={celula.value} value={celula.value}>
+                              {celula.label}
+                            </Select.Item>
+                          ))}
+                        </Select.Group>
+                        <Select.Group>
+                          <Select.GroupLabel>
+                            {CELULA_GROUP_LABELS.padrao}
+                          </Select.GroupLabel>
+                          {CELULAS_PADRAO.map((celula) => (
+                            <Select.Item key={celula.value} value={celula.value}>
+                              {celula.label}
+                            </Select.Item>
+                          ))}
+                        </Select.Group>
+                      </Select.Content>
+                    </Select.Root>
+                    {fieldErrors.celulaEncaminhada ? (
+                      <Hint.Root hasError>{fieldErrors.celulaEncaminhada}</Hint.Root>
+                    ) : null}
+                  </div>
                 ) : null}
-              </div>
+              </>
             ) : null}
           </>
         ) : null}

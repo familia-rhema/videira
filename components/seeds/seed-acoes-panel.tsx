@@ -14,6 +14,7 @@ import {
   type SimpleActionState,
 } from '@/lib/actions/seeds';
 import { todayIsoDate } from '@/lib/marcos';
+import { isAcaoActive } from '@/lib/product-scope';
 import { ACAO_LABELS, type AcaoKind, type SeedWithHealth } from '@/lib/types/seed';
 
 const initialState: SimpleActionState = {};
@@ -118,7 +119,9 @@ export function SeedAcoesPanel({ seed }: { seed: SeedWithHealth }) {
                 <Select.Value />
               </Select.Trigger>
               <Select.Content>
-                {Object.entries(ACAO_LABELS).map(([value, label]) => (
+                {Object.entries(ACAO_LABELS)
+                  .filter(([value]) => isAcaoActive(value))
+                  .map(([value, label]) => (
                   <Select.Item key={value} value={value}>
                     {label}
                   </Select.Item>

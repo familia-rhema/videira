@@ -18,14 +18,17 @@ import {
 } from '@/components/ui/chart';
 import {
   getMarcoConfig,
+  listActiveMarcoLegendOrder,
+  listActiveMarcoStackOrder,
   MARCO_CHART_CLASS,
   MARCO_CHART_COLOR,
-  MARCO_LEGEND_ORDER,
-  MARCO_STACK_ORDER,
 } from '@/lib/marcos';
 import type { DashboardMetrics } from '@/lib/dashboard';
 import type { MarcoType } from '@/lib/marcos';
 import { cn } from '@/utils/cn';
+
+const ACTIVE_LEGEND = listActiveMarcoLegendOrder();
+const ACTIVE_STACK = listActiveMarcoStackOrder();
 
 type OverviewWidgetProps = {
   overview: DashboardMetrics['overview'];
@@ -49,7 +52,7 @@ const PERIOD_OPTIONS = [
 ] as const;
 
 const overviewChartConfig = Object.fromEntries(
-  MARCO_STACK_ORDER.map((type) => [
+  ACTIVE_STACK.map((type) => [
     type,
     {
       label: getMarcoConfig(type).label,
@@ -162,7 +165,7 @@ export function OverviewWidget({
         </div>
 
         <div className='flex flex-wrap items-center gap-4'>
-          {MARCO_LEGEND_ORDER.map((marcoType) => {
+          {ACTIVE_LEGEND.map((marcoType) => {
             const marco = getMarcoConfig(marcoType);
 
             return (
@@ -205,7 +208,7 @@ export function OverviewWidget({
       <Divider.Root variant='line' />
 
       <div className='flex flex-col gap-4 lg:flex-row lg:items-start'>
-        {MARCO_LEGEND_ORDER.map((marcoType, index) => (
+        {ACTIVE_LEGEND.map((marcoType, index) => (
           <MarcoStat
             key={marcoType}
             marcoType={marcoType}
@@ -248,7 +251,7 @@ export function OverviewWidget({
                 minTickGap={16}
               />
               <ChartTooltipLine valueFormatter={formatMarcoValue} />
-              {MARCO_STACK_ORDER.map((marcoType) => (
+              {ACTIVE_STACK.map((marcoType) => (
                 <Bar
                   key={marcoType}
                   dataKey={marcoType}

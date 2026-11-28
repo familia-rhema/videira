@@ -72,9 +72,9 @@ export function DashboardHome({ metrics }: DashboardHomeProps) {
     <div className='flex h-full flex-col gap-6 p-4 sm:p-8'>
       <div className='flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between'>
         <div>
-          <p className='text-paragraph-sm text-text-sub-600'>Dashboard</p>
+          <p className='text-paragraph-sm text-text-sub-600'>Consolidação</p>
           <h1 className='text-title-h5 text-text-strong-950'>
-            Crescimento no Reino
+            Saúde das sementes
           </h1>
           <p className='mt-1 text-paragraph-sm text-text-sub-600'>
             {metrics.periodLabel}
