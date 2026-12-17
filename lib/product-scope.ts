@@ -7,9 +7,9 @@ export const PRODUCT_FEATURES = {
   celulas: false,
   visaoRhema: false,
   batismo: false,
-  /** Escopo atual: só criar e gerenciar sementes (temperatura). */
+  /** Escopo atual: sementes + equipe (CRUD de contas no app). */
   automacoes: false,
-  equipe: false,
+  equipe: true,
 } as const;
 
 /** Marcos desligados — consolidação agora é por temperatura (célula). */
