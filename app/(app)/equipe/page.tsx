@@ -3,14 +3,14 @@ import { UsersSection } from '@/components/equipe/users-section';
 import { CreateUserForm } from '@/components/equipe/create-user-form';
 import { GroupsSection } from '@/components/equipe/groups-section';
 import { getSessionUser } from '@/lib/auth/session';
-import { isAdmin, requireAdminOrLider } from '@/lib/access';
+import { requireAdmin } from '@/lib/access';
 import { listUsers } from '@/lib/store/users';
 import { listGroups } from '@/lib/store/groups';
 import { listSeeds } from '@/lib/store/seeds';
 
 export default async function EquipePage() {
   const currentUser = await getSessionUser();
-  requireAdminOrLider(currentUser);
+  requireAdmin(currentUser);
 
   const [users, groups, seeds] = await Promise.all([
     listUsers(),
@@ -35,23 +35,20 @@ export default async function EquipePage() {
         </p>
       </div>
 
-      <UsersSection users={users} canEditRoles={isAdmin(currentUser)} />
+      <UsersSection users={users} canEditRoles />
 
-      {isAdmin(currentUser) ? (
-        <>
-          <Divider.Root variant='line-spacing' />
-          <div className='space-y-3'>
-            <div>
-              <h2 className='text-label-sm text-text-strong-950'>Criar conta</h2>
-              <p className='mt-1 text-paragraph-sm text-text-sub-600'>
-                Admin/líder entram com email e senha. Voluntário entra com CPF e ano de
-                nascimento.
-              </p>
-            </div>
-            <CreateUserForm />
-          </div>
-        </>
-      ) : null}
+      <Divider.Root variant='line-spacing' />
+      <div className='space-y-3'>
+        <div>
+          <h2 className='text-label-sm text-text-strong-950'>Criar conta</h2>
+          <p className='mt-1 text-paragraph-sm text-text-sub-600'>
+            Só admin cria contas e define papéis (admin, líder ou voluntário).
+            Admin/líder entram com email e senha; voluntário com CPF e ano de
+            nascimento.
+          </p>
+        </div>
+        <CreateUserForm />
+      </div>
 
       <Divider.Root variant='line-spacing' />
 

@@ -26,3 +26,7 @@ export function isAdminOrLider(user: Pick<User, 'role'>): boolean {
 export function isAdmin(user: Pick<User, 'role'>): boolean {
   return user.role === 'admin';
 }
+
+export function isLider(user: Pick<User, 'role'>): boolean {
+  return user.role === 'lider';
+}

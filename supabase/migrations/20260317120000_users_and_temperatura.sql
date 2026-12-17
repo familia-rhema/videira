@@ -24,16 +24,25 @@ alter table public.users enable row level security;
 revoke all on public.users from anon, authenticated;
 grant select, insert, update, delete on public.users to service_role;
 
+-- IDs de sementes legados (seed-001) são text, não uuid
+alter table public.seeds
+  alter column id type text using id::text;
+
+alter table public.seeds
+  alter column id set default gen_random_uuid()::text;
+
 -- Temperatura / presenças na tabela de sementes
 alter table public.seeds
   add column if not exists temperatura text not null default 'frio'
-    check (temperatura in ('frio', 'morno', 'quente')),
+    check (temperatura in ('frio', 'morno', 'quente'));
+
+alter table public.seeds
   add column if not exists presencas_celula date[] not null default '{}';
 
 -- Eventos da linha do tempo
 create table if not exists public.seed_events (
-  id uuid primary key default gen_random_uuid(),
-  seed_id uuid not null references public.seeds (id) on delete cascade,
+  id text primary key default gen_random_uuid()::text,
+  seed_id text not null references public.seeds (id) on delete cascade,
   type text not null,
   description text not null,
   metadata jsonb,

@@ -1,6 +1,12 @@
 import { randomUUID } from 'crypto';
 import { promises as fs } from 'fs';
 import path from 'path';
+import {
+  isSupabaseDataEnabled,
+  listAllDbEvents,
+  listAllDbSeeds,
+  replaceDbStore,
+} from '@/lib/db/seeds';
 import { withHealth } from '@/lib/health';
 import { getMarcoConfig, type MarcoType } from '@/lib/marcos';
 import { formatIsoDateBr } from '@/lib/dates';
@@ -48,6 +54,17 @@ function formatMarcoDate(date: string) {
 }
 
 async function readStore(): Promise<SeedStore> {
+  if (isSupabaseDataEnabled()) {
+    const [seeds, events] = await Promise.all([
+      listAllDbSeeds(),
+      listAllDbEvents(),
+    ]);
+    return {
+      seeds: seeds.map(normalizeSeed),
+      events,
+    };
+  }
+
   const raw = await fs.readFile(DATA_PATH, 'utf-8');
   const store = JSON.parse(raw) as SeedStore;
 
@@ -80,6 +97,14 @@ function normalizeSeed(
 }
 
 async function writeStore(store: SeedStore): Promise<void> {
+  if (isSupabaseDataEnabled()) {
+    await replaceDbStore({
+      seeds: store.seeds.map(normalizeSeed),
+      events: store.events,
+    });
+    return;
+  }
+
   await fs.writeFile(DATA_PATH, `${JSON.stringify(store, null, 2)}\n`, 'utf-8');
 }
 

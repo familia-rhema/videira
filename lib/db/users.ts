@@ -105,9 +105,4 @@ export async function updateDbUserRole(userId: string, role: UserRole): Promise<
   return mapUser(data as DbUser);
 }
 
-export function isSupabaseUsersEnabled() {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.SUPABASE_SERVICE_ROLE_KEY,
-  );
-}
+export { isSupabaseDataEnabled as isSupabaseUsersEnabled } from '@/lib/db/config';

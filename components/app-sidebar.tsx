@@ -15,7 +15,7 @@ import * as Divider from '@/components/ui/divider';
 import { SporosLogo } from '@/components/sporos-logo';
 import { UserMenu } from '@/components/user-menu';
 import { isFeatureEnabled } from '@/lib/product-scope';
-import { isAdminOrLider } from '@/lib/roles';
+import { isAdmin } from '@/lib/roles';
 import type { User } from '@/lib/types/seed';
 import { cn } from '@/utils/cn';
 
@@ -24,16 +24,20 @@ type NavItem = {
   label: string;
   icon: typeof RiSeedlingLine;
   feature?: 'automacoes' | 'equipe';
+  /** Se true, só admin vê o item. */
+  adminOnly?: boolean;
 };
 
-const ADMIN_LIDER_NAV_ITEMS: NavItem[] = [
+const NAV_ITEMS: NavItem[] = [
   { href: '/sementes', label: 'Sementes', icon: RiSeedlingLine },
   { href: '/automacoes', label: 'Automações', icon: RiFlashlightLine, feature: 'automacoes' },
-  { href: '/equipe', label: 'Equipe', icon: RiGroupLine, feature: 'equipe' },
-];
-
-const VOLUNTARIO_NAV_ITEMS: NavItem[] = [
-  { href: '/sementes', label: 'Minhas sementes', icon: RiSeedlingLine },
+  {
+    href: '/equipe',
+    label: 'Equipe',
+    icon: RiGroupLine,
+    feature: 'equipe',
+    adminOnly: true,
+  },
 ];
 
 type AppSidebarProps = {
@@ -42,10 +46,15 @@ type AppSidebarProps = {
 
 export function AppSidebar({ currentUser }: AppSidebarProps) {
   const pathname = usePathname();
-  const navItems = (isAdminOrLider(currentUser)
-    ? ADMIN_LIDER_NAV_ITEMS
-    : VOLUNTARIO_NAV_ITEMS
-  ).filter((item) => !item.feature || isFeatureEnabled(item.feature));
+  const navItems = NAV_ITEMS.filter((item) => {
+    if (item.feature && !isFeatureEnabled(item.feature)) return false;
+    if (item.adminOnly && !isAdmin(currentUser)) return false;
+    return true;
+  }).map((item) =>
+    currentUser.role === 'voluntario' && item.href === '/sementes'
+      ? { ...item, label: 'Minhas sementes' }
+      : item,
+  );
 
   return (
     <aside className='flex h-full w-[272px] shrink-0 flex-col gap-4 bg-bg-weak-50 px-3.5 pb-3.5 pt-5'>

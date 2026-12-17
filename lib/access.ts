@@ -1,10 +1,10 @@
 import { notFound } from 'next/navigation';
 import { listGroupsForMember } from '@/lib/store/groups';
-import { isAdmin, isAdminOrLider } from '@/lib/roles';
+import { isAdmin, isAdminOrLider, isLider } from '@/lib/roles';
 import type { GroupFilter, VisibilityGroup } from '@/lib/types/group';
 import type { Seed, User } from '@/lib/types/seed';
 
-export { isAdmin, isAdminOrLider };
+export { isAdmin, isAdminOrLider, isLider };
 
 /** Chama notFound() (404) quando o usuário não pode acessar áreas de gestão. */
 export function requireAdminOrLider(user: User): void {
@@ -39,17 +39,27 @@ function seedMatchesAnyGroup(
   return groups.some((group) => seedMatchesFilter(seed, group.filter));
 }
 
-/**
- * admin/lider: enxergam todas as sementes.
- * voluntario: enxergam a união das sementes que passam pelo filtro de qualquer
- * grupo em que estão como membro.
- */
-export async function listVisibleSeeds<T extends Pick<Seed, 'id' | 'neighborhood' | 'gender'>>(
+function seedBelongsToLider(
+  seed: Pick<Seed, 'abordadorId' | 'regadorId'>,
   user: User,
-  seeds: T[],
-): Promise<T[]> {
-  if (isAdminOrLider(user)) {
+): boolean {
+  return seed.abordadorId === user.id || seed.regadorId === user.id;
+}
+
+/**
+ * admin: todas as sementes.
+ * lider: só onde foi abordador ou regador (contatos da “escala” dele).
+ * voluntario: união dos grupos em que é membro.
+ */
+export async function listVisibleSeeds<
+  T extends Pick<Seed, 'id' | 'neighborhood' | 'gender' | 'abordadorId' | 'regadorId'>,
+>(user: User, seeds: T[]): Promise<T[]> {
+  if (isAdmin(user)) {
     return seeds;
+  }
+
+  if (isLider(user)) {
+    return seeds.filter((seed) => seedBelongsToLider(seed, user));
   }
 
   const groups = await listGroupsForMember(user.id);
@@ -62,24 +72,34 @@ export async function listVisibleSeeds<T extends Pick<Seed, 'id' | 'neighborhood
 
 export async function canAccessSeed(
   user: User,
-  seed: Pick<Seed, 'id' | 'neighborhood' | 'gender'> | null,
+  seed: Pick<
+    Seed,
+    'id' | 'neighborhood' | 'gender' | 'abordadorId' | 'regadorId'
+  > | null,
 ): Promise<boolean> {
   if (!seed) {
     return false;
   }
 
-  if (isAdminOrLider(user)) {
+  if (isAdmin(user)) {
     return true;
+  }
+
+  if (isLider(user)) {
+    return seedBelongsToLider(seed, user);
   }
 
   const groups = await listGroupsForMember(user.id);
   return seedMatchesAnyGroup(seed, groups);
 }
 
-/** Chama notFound() (404) se o voluntário tentar acessar uma semente fora do escopo dele. */
+/** Chama notFound() (404) se o usuário tentar acessar uma semente fora do escopo dele. */
 export async function requireSeedAccess(
   user: User,
-  seed: Pick<Seed, 'id' | 'neighborhood' | 'gender'> | null,
+  seed: Pick<
+    Seed,
+    'id' | 'neighborhood' | 'gender' | 'abordadorId' | 'regadorId'
+  > | null,
 ): Promise<void> {
   const allowed = await canAccessSeed(user, seed);
   if (!allowed) {
