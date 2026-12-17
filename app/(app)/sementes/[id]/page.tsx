@@ -3,9 +3,8 @@ import { notFound } from 'next/navigation';
 import { RiArrowLeftLine, RiWhatsappLine } from '@remixicon/react';
 import * as Button from '@/components/ui/button';
 import * as CompactButton from '@/components/ui/compact-button';
-import { SeedMarcoBadges } from '@/components/seeds/seed-marco-badges';
-import { SeedHealthBadge } from '@/components/seeds/seed-health-badge';
-import { SeedMarcosPanel } from '@/components/seeds/seed-marcos-panel';
+import { SeedTemperaturaBadge } from '@/components/seeds/seed-temperatura-badge';
+import { SeedTemperaturaPanel } from '@/components/seeds/seed-temperatura-panel';
 import { SeedAcoesPanel } from '@/components/seeds/seed-acoes-panel';
 import { SeedTimeline } from '@/components/seeds/seed-timeline';
 import { formatPhoneDisplay, toWhatsAppUrl } from '@/lib/phone';
@@ -20,6 +19,7 @@ import { getSessionUser } from '@/lib/auth/session';
 import { requireSeedAccess } from '@/lib/access';
 import { isFeatureEnabled } from '@/lib/product-scope';
 import { getCelulaLabel } from '@/lib/celulas';
+import { TEMPERATURA_DESCRIPTIONS } from '@/lib/temperatura';
 
 type SeedProfilePageProps = {
   params: Promise<{ id: string }>;
@@ -63,10 +63,12 @@ export default async function SeedProfilePage({ params }: SeedProfilePageProps) 
                 <h1 className='text-title-h5 text-text-strong-950'>
                   {seed.name}
                 </h1>
-                <SeedHealthBadge
-                  health={seed.health}
-                  diasParada={seed.diasParada}
-                />
+                <div className='flex flex-wrap items-center gap-2'>
+                  <SeedTemperaturaBadge temperatura={seed.temperatura} />
+                  <span className='text-paragraph-sm text-text-sub-600'>
+                    {TEMPERATURA_DESCRIPTIONS[seed.temperatura]}
+                  </span>
+                </div>
               </div>
 
               <div className='flex items-center gap-2'>
@@ -169,14 +171,6 @@ export default async function SeedProfilePage({ params }: SeedProfilePageProps) 
                   </dd>
                 </div>
               ) : null}
-              <div className='sm:col-span-2'>
-                <dt className='text-subheading-xs text-text-soft-400'>
-                  MARCOS
-                </dt>
-                <dd className='mt-2'>
-                  <SeedMarcoBadges seed={seed} />
-                </dd>
-              </div>
             </dl>
           </div>
 
@@ -194,8 +188,8 @@ export default async function SeedProfilePage({ params }: SeedProfilePageProps) 
         </section>
 
         <div className='space-y-6'>
+          <SeedTemperaturaPanel seed={seed} />
           <SeedAcoesPanel seed={seed} />
-          <SeedMarcosPanel seed={seed} />
         </div>
       </div>
     </div>

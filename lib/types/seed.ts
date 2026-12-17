@@ -35,6 +35,8 @@ export const SEED_GENDER_LABELS = {
 
 export type SeedGender = keyof typeof SEED_GENDER_LABELS;
 
+export type Temperatura = 'frio' | 'morno' | 'quente';
+
 export type SeedEventType =
   | 'cadastro'
   | 'marco_confissao'
@@ -49,7 +51,9 @@ export type SeedEventType =
   | 'integrada'
   | 'desistencia'
   | 'reativada'
-  | 'inscricao_rhema';
+  | 'inscricao_rhema'
+  | 'temperatura_alterada'
+  | 'presenca_celula';
 
 export const ACAO_LABELS = {
   visita: 'Visita',
@@ -79,6 +83,10 @@ export type Seed = {
   gender: SeedGender | null;
   abordadorId: string;
   regadorId: string;
+  /** Relação com a célula — derivada das presenças válidas. */
+  temperatura: Temperatura;
+  /** Datas (YYYY-MM-DD) em que a pessoa foi à célula. */
+  presencasCelula: string[];
   confissaoFeEm: string | null;
   rhemaConcluidoEm: string | null;
   batizadoEm: string | null;

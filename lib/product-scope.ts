@@ -7,18 +7,20 @@ export const PRODUCT_FEATURES = {
   celulas: false,
   visaoRhema: false,
   batismo: false,
-  automacoes: true,
-  equipe: true,
+  /** Escopo atual: só criar e gerenciar sementes (temperatura). */
+  automacoes: false,
+  equipe: false,
 } as const;
 
-/** Marcos visíveis e registráveis na UI de consolidação. */
-export const ACTIVE_MARCO_TYPES = ['confissao'] as const;
+/** Marcos desligados — consolidação agora é por temperatura (célula). */
+export const ACTIVE_MARCO_TYPES = [] as const;
 
 /** Ações de acompanhamento disponíveis nesta versão. */
 export const ACTIVE_ACAO_KINDS = [
   'visita',
   'mensagem',
   'ligacao',
+  'convite_celula',
   'outro',
 ] as const;
 

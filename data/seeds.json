@@ -18,7 +18,14 @@
       "lastAdvanceAt": "2026-05-15T14:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-002",
@@ -38,7 +45,14 @@
       "lastAdvanceAt": "2026-06-29T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-003",
@@ -58,7 +72,14 @@
       "lastAdvanceAt": "2026-04-01T00:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "morno",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-004",
@@ -78,7 +99,14 @@
       "lastAdvanceAt": "2026-05-01T00:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "85329fd3-60b5-469e-903d-6be71517648f",
@@ -98,7 +126,14 @@
       "lastAdvanceAt": "2026-06-29T14:12:37.143Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "1bf61802-65d1-46be-911d-0d814739f0aa",
@@ -118,7 +153,14 @@
       "lastAdvanceAt": "2026-06-29T14:12:41.392Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-005",
@@ -138,7 +180,14 @@
       "lastAdvanceAt": "2026-06-25T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-006",
@@ -158,7 +207,14 @@
       "lastAdvanceAt": "2026-06-28T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-007",
@@ -178,7 +234,14 @@
       "lastAdvanceAt": "2026-06-30T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "morno",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-008",
@@ -198,7 +261,14 @@
       "lastAdvanceAt": "2026-06-26T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-009",
@@ -218,7 +288,14 @@
       "lastAdvanceAt": "2026-06-27T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-010",
@@ -238,7 +315,14 @@
       "lastAdvanceAt": "2026-06-25T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-011",
@@ -258,7 +342,14 @@
       "lastAdvanceAt": "2026-06-28T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-012",
@@ -278,7 +369,14 @@
       "lastAdvanceAt": "2026-06-29T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "morno",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-013",
@@ -298,7 +396,14 @@
       "lastAdvanceAt": "2026-06-30T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-014",
@@ -315,10 +420,17 @@
       "entrouCelulaEm": null,
       "cellId": null,
       "createdAt": "2026-03-25T09:00:00.000Z",
-      "lastAdvanceAt": "2026-04-01T12:00:00.000Z",
+      "lastAdvanceAt": "2026-12-17T02:25:45.914Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "morno",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-015",
@@ -338,7 +450,14 @@
       "lastAdvanceAt": "2026-06-24T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-016",
@@ -358,7 +477,14 @@
       "lastAdvanceAt": "2026-06-26T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-017",
@@ -378,7 +504,14 @@
       "lastAdvanceAt": "2026-04-05T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "morno",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-018",
@@ -398,7 +531,14 @@
       "lastAdvanceAt": "2026-06-30T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-019",
@@ -418,7 +558,14 @@
       "lastAdvanceAt": "2026-06-27T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-020",
@@ -438,7 +585,14 @@
       "lastAdvanceAt": "2026-06-26T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "morno",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-021",
@@ -458,7 +612,14 @@
       "lastAdvanceAt": "2026-06-30T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "morno",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-022",
@@ -478,7 +639,14 @@
       "lastAdvanceAt": "2026-06-24T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-023",
@@ -498,7 +666,14 @@
       "lastAdvanceAt": "2026-06-25T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-024",
@@ -518,7 +693,14 @@
       "lastAdvanceAt": "2026-06-29T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-025",
@@ -538,7 +720,14 @@
       "lastAdvanceAt": "2026-04-01T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "morno",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-026",
@@ -558,7 +747,14 @@
       "lastAdvanceAt": "2026-06-23T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-027",
@@ -578,7 +774,14 @@
       "lastAdvanceAt": "2026-06-29T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-028",
@@ -598,7 +801,14 @@
       "lastAdvanceAt": "2026-06-10T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": "2026-07-12",
-      "desistenciaMotivo": "nao quer mais"
+      "desistenciaMotivo": "nao quer mais",
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-029",
@@ -618,7 +828,14 @@
       "lastAdvanceAt": "2026-06-16T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "seed-030",
@@ -638,7 +855,14 @@
       "lastAdvanceAt": "2026-06-19T12:00:00.000Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     },
     {
       "id": "b52d98b2-ef26-48c6-a758-3168e7586a06",
@@ -658,7 +882,14 @@
       "lastAdvanceAt": "2026-06-30T20:00:03.761Z",
       "integradoEm": null,
       "desistiuEm": null,
-      "desistenciaMotivo": null
+      "desistenciaMotivo": null,
+      "temperatura": "frio",
+      "abordagemData": null,
+      "abordagemLocal": null,
+      "abordagemTipo": null,
+      "aceitouJesus": null,
+      "direcionadoCelula": null,
+      "celulaEncaminhada": null
     }
   ],
   "events": [
@@ -1580,6 +1811,18 @@
       "description": "Desistência registrada por Marcus Dutra — nao quer mais",
       "actorId": "user-marcus",
       "occurredAt": "2026-07-12T23:11:35.976Z"
+    },
+    {
+      "id": "bdf2526e-f82b-45ef-91ac-a1bd5ea6307d",
+      "seedId": "seed-014",
+      "type": "temperatura_alterada",
+      "description": "Temperatura: Frio → Morno (Rafael Ramos)",
+      "metadata": {
+        "from": "frio",
+        "to": "morno"
+      },
+      "actorId": "user-rafa",
+      "occurredAt": "2026-12-17T02:25:45.914Z"
     }
   ]
 }

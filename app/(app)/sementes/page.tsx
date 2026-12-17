@@ -4,28 +4,32 @@ import { RiAddLine } from '@remixicon/react';
 import * as Button from '@/components/ui/button';
 import { SeedsKanban } from '@/components/seeds/seeds-kanban';
 import { SeedsTable } from '@/components/seeds/seeds-table';
-import { SeedsFiltersView } from '@/components/seeds/seeds-filters-view';
 import { SeedsDesistentesView } from '@/components/seeds/seeds-desistentes-view';
 import { SeedsViewToggle, type SeedsView } from '@/components/seeds/seeds-view-toggle';
 import { listSeeds } from '@/lib/store/seeds';
 import { listUsers } from '@/lib/store/users';
 import { getSessionUser } from '@/lib/auth/session';
 import { listVisibleSeeds } from '@/lib/access';
-import type { HealthState } from '@/lib/types/seed';
+import { isTemperatura } from '@/lib/temperatura';
+import type { Temperatura } from '@/lib/types/seed';
 
 type SementesPageProps = {
   searchParams: Promise<{
-    health?: HealthState | 'all';
+    temperatura?: string;
     regador?: string;
     view?: string;
   }>;
 };
 
-const VIEWS: SeedsView[] = ['lista', 'kanban', 'filtros', 'desistentes'];
+const VIEWS: SeedsView[] = ['lista', 'kanban', 'desistentes'];
 
 export default async function SementesPage({ searchParams }: SementesPageProps) {
   const resolvedSearchParams = await searchParams;
-  const health = resolvedSearchParams.health ?? 'all';
+  const temperaturaRaw = resolvedSearchParams.temperatura ?? 'all';
+  const temperatura: Temperatura | 'all' =
+    temperaturaRaw === 'all' || isTemperatura(temperaturaRaw)
+      ? (temperaturaRaw as Temperatura | 'all')
+      : 'all';
   const regadorId = resolvedSearchParams.regador;
   const view: SeedsView = VIEWS.includes(resolvedSearchParams.view as SeedsView)
     ? (resolvedSearchParams.view as SeedsView)
@@ -34,7 +38,7 @@ export default async function SementesPage({ searchParams }: SementesPageProps) 
   const [currentUser, allSeeds, users] = await Promise.all([
     getSessionUser(),
     listSeeds({
-      health: view === 'filtros' || health === 'all' ? undefined : health,
+      temperatura: temperatura === 'all' ? undefined : temperatura,
       regadorId: regadorId && regadorId !== 'all' ? regadorId : undefined,
       situacao: view === 'desistentes' ? 'desistentes' : 'ativas',
     }),
@@ -61,8 +65,6 @@ export default async function SementesPage({ searchParams }: SementesPageProps) 
       <Suspense fallback={<div className='text-paragraph-sm'>Carregando...</div>}>
         {view === 'kanban' ? (
           <SeedsKanban seeds={seeds} users={users} />
-        ) : view === 'filtros' ? (
-          <SeedsFiltersView seeds={seeds} users={users} />
         ) : view === 'desistentes' ? (
           <SeedsDesistentesView seeds={seeds} users={users} />
         ) : (

@@ -119,6 +119,4 @@ export const MARCO_CHART_COLOR: Record<MarcoType, string> = {
   celula: 'var(--verified-base)',
 };
 
-export function todayIsoDate() {
-  return new Date().toISOString().slice(0, 10);
-}
+export { todayIsoDate } from '@/lib/dates';

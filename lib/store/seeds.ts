@@ -1,16 +1,27 @@
 import { randomUUID } from 'crypto';
 import { promises as fs } from 'fs';
 import path from 'path';
-import { compareSeedsByHealth, withHealth } from '@/lib/health';
+import { withHealth } from '@/lib/health';
 import { getMarcoConfig, type MarcoType } from '@/lib/marcos';
+import { formatIsoDateBr } from '@/lib/dates';
+import {
+  compareSeedsByTemperatura,
+  countValidPresencas,
+  daysBetweenIsoDates,
+  inferTemperatura,
+  listValidPresencas,
+  PRESENCA_GAP_DIAS,
+  TEMPERATURA_LABELS,
+  temperaturaFromPresencas,
+} from '@/lib/temperatura';
 import type {
   AcaoKind,
   CreateSeedInput,
-  HealthState,
   Seed,
   SeedEvent,
   SeedStore,
   SeedWithHealth,
+  Temperatura,
 } from '@/lib/types/seed';
 import { ACAO_LABELS } from '@/lib/types/seed';
 import { getUserById } from '@/lib/store/users';
@@ -46,9 +57,19 @@ async function readStore(): Promise<SeedStore> {
   };
 }
 
-function normalizeSeed(seed: Seed): Seed {
+function normalizeSeed(
+  seed: Seed & { temperatura?: Temperatura; presencasCelula?: string[] },
+): Seed {
+  const presencasCelula = Array.isArray(seed.presencasCelula)
+    ? [...new Set(seed.presencasCelula.map((d) => d.slice(0, 10)))].sort()
+    : seed.entrouCelulaEm
+      ? [seed.entrouCelulaEm.slice(0, 10)]
+      : [];
+
   return {
     ...seed,
+    presencasCelula,
+    temperatura: inferTemperatura({ ...seed, presencasCelula }),
     abordagemData: seed.abordagemData ?? null,
     abordagemLocal: seed.abordagemLocal ?? null,
     abordagemTipo: seed.abordagemTipo ?? null,
@@ -63,7 +84,7 @@ async function writeStore(store: SeedStore): Promise<void> {
 }
 
 export async function listSeeds(options?: {
-  health?: HealthState | 'all';
+  temperatura?: Temperatura | 'all';
   regadorId?: string;
   /** 'ativas' (padrão) exclui desistentes; 'desistentes' só elas; 'todas' tudo. */
   situacao?: 'ativas' | 'desistentes' | 'todas';
@@ -82,11 +103,11 @@ export async function listSeeds(options?: {
     seeds = seeds.filter((seed) => seed.regadorId === options.regadorId);
   }
 
-  if (options?.health && options.health !== 'all') {
-    seeds = seeds.filter((seed) => seed.health === options.health);
+  if (options?.temperatura && options.temperatura !== 'all') {
+    seeds = seeds.filter((seed) => seed.temperatura === options.temperatura);
   }
 
-  return seeds.sort(compareSeedsByHealth);
+  return seeds.sort(compareSeedsByTemperatura);
 }
 
 export async function getSeedById(id: string): Promise<SeedWithHealth | null> {
@@ -123,6 +144,8 @@ export async function createSeed(input: CreateSeedInput): Promise<Seed> {
     gender: input.gender ?? null,
     abordadorId: input.abordadorId,
     regadorId: input.abordadorId,
+    temperatura: 'frio',
+    presencasCelula: [],
     confissaoFeEm: null,
     rhemaConcluidoEm: null,
     batizadoEm: null,
@@ -212,6 +235,80 @@ export async function registerMarco(input: RegisterMarcoInput): Promise<Seed> {
   await fireMilestone(seed.id, input.marco);
 
   return updatedSeed;
+}
+
+export async function registerPresencaCelula(input: {
+  seedId: string;
+  date: string;
+  actorId: string;
+}): Promise<{ seed: Seed; validCount: number }> {
+  const store = await readStore();
+  const seedIndex = store.seeds.findIndex((item) => item.id === input.seedId);
+
+  if (seedIndex === -1) {
+    throw new Error('Semente não encontrada.');
+  }
+
+  const date = input.date.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error('Data inválida.');
+  }
+
+  const seed = normalizeSeed(store.seeds[seedIndex]);
+  if (seed.presencasCelula.includes(date)) {
+    throw new Error('Essa data já está registrada.');
+  }
+
+  const previousTemp = seed.temperatura;
+  const previousValid = countValidPresencas(seed.presencasCelula);
+  const nextPresencas = [...seed.presencasCelula, date].sort();
+  const validCount = countValidPresencas(nextPresencas);
+  const nextTemp = temperaturaFromPresencas(nextPresencas);
+
+  if (validCount <= previousValid) {
+    const lastValid = listValidPresencas(seed.presencasCelula).at(-1);
+    const gap = lastValid
+      ? Math.floor(daysBetweenIsoDates(lastValid, date))
+      : 0;
+    throw new Error(
+      `Essa data não conta: precisa de ≥${PRESENCA_GAP_DIAS} dias da presença válida anterior${lastValid ? ` (${formatIsoDateBr(lastValid)}, ${gap}d)` : ''}. Assim o fogo não sobe com idas seguidas.`,
+    );
+  }
+
+  const actor = await getUserById(input.actorId);
+  const updatedSeed: Seed = {
+    ...seed,
+    presencasCelula: nextPresencas,
+    temperatura: nextTemp,
+    entrouCelulaEm: seed.entrouCelulaEm ?? date,
+    lastAdvanceAt: toAdvanceTimestamp(date),
+  };
+
+  store.seeds[seedIndex] = updatedSeed;
+  store.events.push({
+    id: randomUUID(),
+    seedId: seed.id,
+    type: 'presenca_celula',
+    description: `Presença na célula em ${formatIsoDateBr(date)} — ${validCount}ª válida (${TEMPERATURA_LABELS[nextTemp]}) por ${actor?.name ?? 'consolidador'}`,
+    metadata: { date, validCount, temperatura: nextTemp },
+    actorId: input.actorId,
+    occurredAt: toAdvanceTimestamp(date),
+  });
+
+  if (previousTemp !== nextTemp) {
+    store.events.push({
+      id: randomUUID(),
+      seedId: seed.id,
+      type: 'temperatura_alterada',
+      description: `Temperatura: ${TEMPERATURA_LABELS[previousTemp]} → ${TEMPERATURA_LABELS[nextTemp]}`,
+      metadata: { from: previousTemp, to: nextTemp, validCount },
+      actorId: input.actorId,
+      occurredAt: toAdvanceTimestamp(date),
+    });
+  }
+
+  await writeStore(store);
+  return { seed: normalizeSeed(updatedSeed), validCount };
 }
 
 export async function registerAcao(input: {

@@ -6,24 +6,29 @@ import { RiWhatsappLine } from '@remixicon/react';
 import * as CompactButton from '@/components/ui/compact-button';
 import * as Select from '@/components/ui/select';
 import * as Table from '@/components/ui/table';
-import { SeedMarcoBadges } from '@/components/seeds/seed-marco-badges';
-import { SeedHealthBadge } from '@/components/seeds/seed-health-badge';
-import { HEALTH_LABELS } from '@/lib/health';
+import { SeedTemperaturaBadge } from '@/components/seeds/seed-temperatura-badge';
 import { formatPhoneDisplay, toWhatsAppUrl } from '@/lib/phone';
-import type { HealthState, SeedWithHealth, User } from '@/lib/types/seed';
+import {
+  TEMPERATURA_DESCRIPTIONS,
+  TEMPERATURA_LABELS,
+  TEMPERATURAS,
+} from '@/lib/temperatura';
+import type { SeedWithHealth, Temperatura, User } from '@/lib/types/seed';
 
 type SeedsTableProps = {
   seeds: SeedWithHealth[];
   users: User[];
 };
 
-const HEALTH_OPTIONS: Array<{ value: HealthState | 'all'; label: string }> = [
-  { value: 'all', label: 'Todas as saúdes' },
-  { value: 'critico', label: HEALTH_LABELS.critico },
-  { value: 'em_risco', label: HEALTH_LABELS.em_risco },
-  { value: 'atencao', label: HEALTH_LABELS.atencao },
-  { value: 'saudavel', label: HEALTH_LABELS.saudavel },
-  { value: 'integrado', label: HEALTH_LABELS.integrado },
+const TEMPERATURA_OPTIONS: Array<{
+  value: Temperatura | 'all';
+  label: string;
+}> = [
+  { value: 'all', label: 'Todas as temperaturas' },
+  ...TEMPERATURAS.map((value) => ({
+    value,
+    label: TEMPERATURA_LABELS[value],
+  })),
 ];
 
 function getUserName(users: User[], id: string) {
@@ -33,16 +38,18 @@ function getUserName(users: User[], id: string) {
 export function SeedsTable({ seeds, users }: SeedsTableProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const health = (searchParams.get('health') ?? 'all') as HealthState | 'all';
+  const temperatura = (searchParams.get('temperatura') ?? 'all') as
+    | Temperatura
+    | 'all';
   const regadorId = searchParams.get('regador') ?? 'all';
 
-  function updateFilter(key: 'health' | 'regador', value: string) {
+  function updateFilter(key: 'temperatura' | 'regador', value: string) {
     const params = new URLSearchParams(searchParams.toString());
 
     if (value === 'all') {
-      params.delete(key === 'health' ? 'health' : 'regador');
+      params.delete(key);
     } else {
-      params.set(key === 'health' ? 'health' : 'regador', value);
+      params.set(key, value);
     }
 
     const query = params.toString();
@@ -55,20 +62,20 @@ export function SeedsTable({ seeds, users }: SeedsTableProps) {
         <div>
           <h1 className='text-title-h5 text-text-strong-950'>Sementes</h1>
           <p className='mt-1 text-paragraph-sm text-text-sub-600'>
-            Ordenadas por saúde — quem precisa de atenção aparece primeiro.
+            Ordenadas por temperatura — frio primeiro.
           </p>
         </div>
 
         <div className='flex flex-col gap-2 sm:flex-row'>
           <Select.Root
-            value={health}
-            onValueChange={(value) => updateFilter('health', value)}
+            value={temperatura}
+            onValueChange={(value) => updateFilter('temperatura', value)}
           >
-            <Select.Trigger className='w-full sm:w-[180px]'>
+            <Select.Trigger className='w-full sm:w-[200px]'>
               <Select.Value />
             </Select.Trigger>
             <Select.Content>
-              {HEALTH_OPTIONS.map((option) => (
+              {TEMPERATURA_OPTIONS.map((option) => (
                 <Select.Item key={option.value} value={option.value}>
                   {option.label}
                 </Select.Item>
@@ -106,8 +113,7 @@ export function SeedsTable({ seeds, users }: SeedsTableProps) {
           <Table.Header>
             <Table.Row>
               <Table.Head>Semente</Table.Head>
-              <Table.Head>Saúde</Table.Head>
-              <Table.Head>Marcos</Table.Head>
+              <Table.Head>Temperatura</Table.Head>
               <Table.Head>Regador</Table.Head>
               <Table.Head>Contato</Table.Head>
             </Table.Row>
@@ -141,13 +147,12 @@ export function SeedsTable({ seeds, users }: SeedsTableProps) {
                     </div>
                   </Table.Cell>
                   <Table.Cell>
-                    <SeedHealthBadge
-                      health={seed.health}
-                      diasParada={seed.diasParada}
-                    />
-                  </Table.Cell>
-                  <Table.Cell>
-                    <SeedMarcoBadges seed={seed} />
+                    <div className='space-y-0.5'>
+                      <SeedTemperaturaBadge temperatura={seed.temperatura} />
+                      <span className='block text-paragraph-xs text-text-soft-400'>
+                        {TEMPERATURA_DESCRIPTIONS[seed.temperatura]}
+                      </span>
+                    </div>
                   </Table.Cell>
                   <Table.Cell>
                     <span className='text-paragraph-sm text-text-sub-600'>

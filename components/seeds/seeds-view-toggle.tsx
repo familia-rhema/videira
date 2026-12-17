@@ -2,7 +2,6 @@
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
-  RiFilter3Line,
   RiLayoutGridLine,
   RiTableLine,
   RiUserUnfollowLine,
@@ -10,12 +9,11 @@ import {
 import * as SegmentedControl from '@/components/ui/segmented-control';
 import { cn } from '@/utils/cn';
 
-export type SeedsView = 'lista' | 'kanban' | 'filtros' | 'desistentes';
+export type SeedsView = 'lista' | 'kanban' | 'desistentes';
 
 const VIEWS: Array<{ value: SeedsView; label: string; icon: typeof RiTableLine }> = [
   { value: 'lista', label: 'Lista', icon: RiTableLine },
   { value: 'kanban', label: 'Kanban', icon: RiLayoutGridLine },
-  { value: 'filtros', label: 'Filtros', icon: RiFilter3Line },
   { value: 'desistentes', label: 'Desistentes', icon: RiUserUnfollowLine },
 ];
 
@@ -53,7 +51,7 @@ export function SeedsViewToggle({ className }: SeedsViewToggleProps) {
       onValueChange={(value) => setView(value as SeedsView)}
       className={cn('w-full sm:w-auto', className)}
     >
-      <SegmentedControl.List className='w-full sm:w-[440px]'>
+      <SegmentedControl.List className='w-full sm:w-[360px]'>
         {VIEWS.map(({ value, label, icon: Icon }) => (
           <SegmentedControl.Trigger key={value} value={value}>
             <Icon className='size-4' />

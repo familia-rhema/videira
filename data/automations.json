@@ -143,10 +143,10 @@
       "seedId": "85329fd3-60b5-469e-903d-6be71517648f",
       "workflowRunId": "a239bb89-4ed1-41b1-84c2-737ff49810f1",
       "message": "Fala mano! Conseguiu ver minha mensagem?",
-      "status": "pending",
+      "status": "done",
       "dueAt": "2026-06-30T18:32:01.628Z",
       "createdAt": "2026-06-30T18:32:01.628Z",
-      "completedAt": null,
+      "completedAt": "2026-11-28T21:13:18.481Z",
       "assigneeId": "user-marcus"
     },
     {
@@ -154,10 +154,10 @@
       "seedId": "b52d98b2-ef26-48c6-a758-3168e7586a06",
       "workflowRunId": "b0237249-e034-4b21-9217-7954110bf361",
       "message": "Oi tudo bem! Que bom ter te conhecido 😊",
-      "status": "pending",
+      "status": "done",
       "dueAt": "2026-06-30T20:00:03.772Z",
       "createdAt": "2026-06-30T20:00:03.772Z",
-      "completedAt": null,
+      "completedAt": "2026-11-28T21:13:18.972Z",
       "assigneeId": "user-marcus"
     },
     {
@@ -165,10 +165,10 @@
       "seedId": "b52d98b2-ef26-48c6-a758-3168e7586a06",
       "workflowRunId": "b0237249-e034-4b21-9217-7954110bf361",
       "message": "Fala mano! Conseguiu ver minha mensagem?",
-      "status": "pending",
+      "status": "done",
       "dueAt": "2026-07-02T21:02:45.701Z",
       "createdAt": "2026-07-02T21:02:45.701Z",
-      "completedAt": null,
+      "completedAt": "2026-11-28T21:13:19.180Z",
       "assigneeId": "user-marcus"
     }
   ]

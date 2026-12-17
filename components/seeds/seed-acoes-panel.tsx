@@ -13,7 +13,7 @@ import {
   setSituacaoAction,
   type SimpleActionState,
 } from '@/lib/actions/seeds';
-import { todayIsoDate } from '@/lib/marcos';
+import { todayIsoDate } from '@/lib/dates';
 import { isAcaoActive } from '@/lib/product-scope';
 import { ACAO_LABELS, type AcaoKind, type SeedWithHealth } from '@/lib/types/seed';
 
@@ -196,21 +196,6 @@ export function SeedAcoesPanel({ seed }: { seed: SeedWithHealth }) {
           </div>
         ) : (
           <div className='space-y-2'>
-            {!seed.integradoEm ? (
-              <form action={situacaoFormAction}>
-                <input type='hidden' name='seedId' value={seed.id} />
-                <input type='hidden' name='situacao' value='integrada' />
-                <SubmitButton
-                  label='Marcar como integrada (voluntariado)'
-                  pendingLabel='Salvando...'
-                />
-              </form>
-            ) : (
-              <p className='text-paragraph-sm text-text-sub-600'>
-                Integrada ao voluntariado.
-              </p>
-            )}
-
             {!desistenciaOpen ? (
               <Button.Root
                 variant='error'

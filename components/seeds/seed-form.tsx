@@ -18,7 +18,7 @@ import {
   CELULAS_DK,
   CELULAS_PADRAO,
 } from '@/lib/celulas';
-import { todayIsoDate } from '@/lib/marcos';
+import { todayIsoDate } from '@/lib/dates';
 import { isFeatureEnabled } from '@/lib/product-scope';
 import {
   ABORDAGEM_TIPO_LABELS,

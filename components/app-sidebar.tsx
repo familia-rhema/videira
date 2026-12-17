@@ -6,7 +6,6 @@ import {
   RiAddLine,
   RiFlashlightLine,
   RiGroupLine,
-  RiHome2Line,
   RiSearchLine,
   RiSeedlingLine,
   RiSidebarUnfoldLine,
@@ -23,19 +22,17 @@ import { cn } from '@/utils/cn';
 type NavItem = {
   href: string;
   label: string;
-  icon: typeof RiHome2Line;
+  icon: typeof RiSeedlingLine;
   feature?: 'automacoes' | 'equipe';
 };
 
 const ADMIN_LIDER_NAV_ITEMS: NavItem[] = [
-  { href: '/', label: 'Home', icon: RiHome2Line },
   { href: '/sementes', label: 'Sementes', icon: RiSeedlingLine },
   { href: '/automacoes', label: 'Automações', icon: RiFlashlightLine, feature: 'automacoes' },
   { href: '/equipe', label: 'Equipe', icon: RiGroupLine, feature: 'equipe' },
 ];
 
 const VOLUNTARIO_NAV_ITEMS: NavItem[] = [
-  { href: '/', label: 'Home', icon: RiHome2Line },
   { href: '/sementes', label: 'Minhas sementes', icon: RiSeedlingLine },
 ];
 

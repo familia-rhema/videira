@@ -3,10 +3,10 @@
 import { useRouter } from 'next/navigation';
 import { RiWhatsappLine } from '@remixicon/react';
 import * as CompactButton from '@/components/ui/compact-button';
-import { SeedMarcoBadges } from '@/components/seeds/seed-marco-badges';
-import { HEALTH_LABELS } from '@/lib/health';
+import { SeedTemperaturaBadge } from '@/components/seeds/seed-temperatura-badge';
 import { formatPhoneDisplay, toWhatsAppUrl } from '@/lib/phone';
-import type { HealthState, SeedWithHealth, User } from '@/lib/types/seed';
+import { TEMPERATURA_LABELS } from '@/lib/temperatura';
+import type { SeedWithHealth, Temperatura, User } from '@/lib/types/seed';
 import { cn } from '@/utils/cn';
 
 type SeedKanbanCardProps = {
@@ -57,14 +57,8 @@ export function SeedKanbanCard({ seed, regadorName }: SeedKanbanCardProps) {
         </p>
       ) : null}
 
-      {seed.health !== 'integrado' ? (
-        <p className='mt-2 text-paragraph-xs text-text-sub-600'>
-          {seed.diasParada} {seed.diasParada === 1 ? 'dia' : 'dias'} parada
-        </p>
-      ) : null}
-
       <div className='mt-3'>
-        <SeedMarcoBadges seed={seed} />
+        <SeedTemperaturaBadge temperatura={seed.temperatura} />
       </div>
 
       <div className='mt-3 flex items-center justify-between gap-2 border-t border-stroke-soft-200 pt-3'>
@@ -80,43 +74,29 @@ export function SeedKanbanCard({ seed, regadorName }: SeedKanbanCardProps) {
 }
 
 export const KANBAN_COLUMNS: Array<{
-  health: HealthState;
+  temperatura: Temperatura;
   label: string;
   headerClass: string;
   dotClass: string;
-  /** Integrado (voluntariado) raramente muda — fica recolhido por padrão. */
   collapsedByDefault?: boolean;
 }> = [
   {
-    health: 'critico',
-    label: HEALTH_LABELS.critico,
-    headerClass: 'border-error-light bg-error-lighter text-error-dark',
-    dotClass: 'bg-error-base',
+    temperatura: 'frio',
+    label: TEMPERATURA_LABELS.frio,
+    headerClass: 'border-information-light bg-information-lighter text-information-dark',
+    dotClass: 'bg-information-base',
   },
   {
-    health: 'em_risco',
-    label: HEALTH_LABELS.em_risco,
+    temperatura: 'morno',
+    label: TEMPERATURA_LABELS.morno,
     headerClass: 'border-warning-light bg-warning-lighter text-warning-dark',
     dotClass: 'bg-warning-base',
   },
   {
-    health: 'atencao',
-    label: HEALTH_LABELS.atencao,
-    headerClass: 'border-away-light bg-away-lighter text-away-dark',
-    dotClass: 'bg-away-base',
-  },
-  {
-    health: 'saudavel',
-    label: HEALTH_LABELS.saudavel,
-    headerClass: 'border-success-light bg-success-lighter text-success-dark',
-    dotClass: 'bg-success-base',
-  },
-  {
-    health: 'integrado',
-    label: HEALTH_LABELS.integrado,
-    headerClass: 'border-stable-light bg-stable-lighter text-stable-dark',
-    dotClass: 'bg-stable-base',
-    collapsedByDefault: true,
+    temperatura: 'quente',
+    label: TEMPERATURA_LABELS.quente,
+    headerClass: 'border-error-light bg-error-lighter text-error-dark',
+    dotClass: 'bg-error-base',
   },
 ];
 
@@ -154,20 +134,22 @@ export function getRegadorName(users: User[], id: string) {
   return users.find((user) => user.id === id)?.name ?? '—';
 }
 
-export function groupSeedsByHealth(seeds: SeedWithHealth[]) {
+export function groupSeedsByTemperatura(seeds: SeedWithHealth[]) {
   const groups = Object.fromEntries(
-    KANBAN_COLUMNS.map(({ health }) => [health, [] as SeedWithHealth[]]),
-  ) as Record<HealthState, SeedWithHealth[]>;
+    KANBAN_COLUMNS.map(({ temperatura }) => [
+      temperatura,
+      [] as SeedWithHealth[],
+    ]),
+  ) as Record<Temperatura, SeedWithHealth[]>;
 
   for (const seed of seeds) {
-    if (groups[seed.health]) {
-      groups[seed.health].push(seed);
+    if (groups[seed.temperatura]) {
+      groups[seed.temperatura].push(seed);
     }
-  }
-
-  for (const health of KANBAN_COLUMNS.map((column) => column.health)) {
-    groups[health].sort((a, b) => b.diasParada - a.diasParada);
   }
 
   return groups;
 }
+
+/** @deprecated Use groupSeedsByTemperatura */
+export const groupSeedsByHealth = groupSeedsByTemperatura;
