@@ -241,6 +241,7 @@ export async function registerPresencaCelula(input: {
   seedId: string;
   date: string;
   actorId: string;
+  celulaNome?: string;
 }): Promise<{ seed: Seed; validCount: number }> {
   const store = await readStore();
   const seedIndex = store.seeds.findIndex((item) => item.id === input.seedId);
@@ -276,6 +277,7 @@ export async function registerPresencaCelula(input: {
   }
 
   const actor = await getUserById(input.actorId);
+  const celulaNome = input.celulaNome?.trim() || null;
   const updatedSeed: Seed = {
     ...seed,
     presencasCelula: nextPresencas,
@@ -284,13 +286,19 @@ export async function registerPresencaCelula(input: {
     lastAdvanceAt: toAdvanceTimestamp(date),
   };
 
+  const celulaSuffix = celulaNome ? ` · ${celulaNome}` : '';
   store.seeds[seedIndex] = updatedSeed;
   store.events.push({
     id: randomUUID(),
     seedId: seed.id,
     type: 'presenca_celula',
-    description: `Presença na célula em ${formatIsoDateBr(date)} — ${validCount}ª válida (${TEMPERATURA_LABELS[nextTemp]}) por ${actor?.name ?? 'consolidador'}`,
-    metadata: { date, validCount, temperatura: nextTemp },
+    description: `Presença na célula em ${formatIsoDateBr(date)}${celulaSuffix} — ${validCount}ª válida (${TEMPERATURA_LABELS[nextTemp]}) por ${actor?.name ?? 'consolidador'}`,
+    metadata: {
+      date,
+      validCount,
+      temperatura: nextTemp,
+      celulaNome,
+    },
     actorId: input.actorId,
     occurredAt: toAdvanceTimestamp(date),
   });

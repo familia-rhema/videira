@@ -12,6 +12,7 @@ export async function registerPresencaCelulaAction(
 ): Promise<SimpleActionState> {
   const seedId = String(formData.get('seedId') ?? '').trim();
   const date = String(formData.get('date') ?? '').trim();
+  const celulaNome = String(formData.get('celulaNome') ?? '').trim();
 
   if (!seedId || !date) {
     return { error: 'Informe a data da presença.' };
@@ -23,6 +24,7 @@ export async function registerPresencaCelulaAction(
       seedId,
       date,
       actorId: currentUser.id,
+      celulaNome: celulaNome || undefined,
     });
 
     revalidatePath(`/sementes/${seedId}`);

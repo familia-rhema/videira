@@ -4,7 +4,6 @@ import { RiArrowLeftLine, RiWhatsappLine } from '@remixicon/react';
 import * as Button from '@/components/ui/button';
 import * as CompactButton from '@/components/ui/compact-button';
 import { SeedTemperaturaBadge } from '@/components/seeds/seed-temperatura-badge';
-import { SeedTemperaturaPanel } from '@/components/seeds/seed-temperatura-panel';
 import { SeedAcoesPanel } from '@/components/seeds/seed-acoes-panel';
 import { SeedTimeline } from '@/components/seeds/seed-timeline';
 import { formatPhoneDisplay, toWhatsAppUrl } from '@/lib/phone';
@@ -188,7 +187,6 @@ export default async function SeedProfilePage({ params }: SeedProfilePageProps) 
         </section>
 
         <div className='space-y-6'>
-          <SeedTemperaturaPanel seed={seed} />
           <SeedAcoesPanel seed={seed} />
         </div>
       </div>

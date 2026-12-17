@@ -44,7 +44,7 @@ export default async function EquipePage() {
             <div>
               <h2 className='text-label-sm text-text-strong-950'>Criar conta</h2>
               <p className='mt-1 text-paragraph-sm text-text-sub-600'>
-                Admin/líder entram com email e senha. Voluntário entra com CPF e data de
+                Admin/líder entram com email e senha. Voluntário entra com CPF e ano de
                 nascimento.
               </p>
             </div>

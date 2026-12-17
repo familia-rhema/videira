@@ -88,10 +88,19 @@ function CpfLoginForm() {
       </div>
 
       <div className='space-y-1'>
-        <Label.Root htmlFor='login-birthdate'>Data de nascimento</Label.Root>
+        <Label.Root htmlFor='login-birth-year'>Ano de nascimento</Label.Root>
         <Input.Root>
           <Input.Wrapper>
-            <Input.Input id='login-birthdate' name='dataNascimento' type='date' required />
+            <Input.Input
+              id='login-birth-year'
+              name='anoNascimento'
+              type='number'
+              inputMode='numeric'
+              placeholder='1990'
+              min={1920}
+              max={new Date().getFullYear()}
+              required
+            />
           </Input.Wrapper>
         </Input.Root>
       </div>

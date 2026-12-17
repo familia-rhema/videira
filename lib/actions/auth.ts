@@ -19,6 +19,7 @@ async function startSession(userId: string) {
     maxAge: ONE_YEAR,
     sameSite: 'lax',
     httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
   });
 }
 
@@ -47,11 +48,20 @@ export async function loginWithCpfAction(
   formData: FormData,
 ): Promise<AuthState> {
   const cpf = onlyDigits(String(formData.get('cpf') ?? ''));
-  const dataNascimento = String(formData.get('dataNascimento') ?? '').trim();
+  const anoRaw = String(formData.get('anoNascimento') ?? '').trim();
+  const anoNascimento = Number(anoRaw);
+
+  if (!cpf || cpf.length !== 11 || !Number.isInteger(anoNascimento)) {
+    return { error: 'Informe CPF e ano de nascimento válidos.' };
+  }
 
   const user = await findUserByCpf(cpf);
-  if (!user || !user.dataNascimento || user.dataNascimento !== dataNascimento) {
-    return { error: 'CPF ou data de nascimento incorretos.' };
+  const storedYear = user?.dataNascimento
+    ? Number(user.dataNascimento.slice(0, 4))
+    : NaN;
+
+  if (!user || storedYear !== anoNascimento) {
+    return { error: 'CPF ou ano de nascimento incorretos.' };
   }
 
   await startSession(user.id);
